@@ -108,6 +108,7 @@ test('Справка объясняет режим чтения и даёт со
     for (const locale of ['ru', 'en'] as const) {
       setLanguage(locale);
       const html = renderToStaticMarkup(<Help languageButton={null} />);
+      expect(html).toContain(locale === 'ru' ? '>GitHub проекта</a>' : '>Project GitHub</a>');
       expect(html).toContain(locale === 'ru' ? 'Советы по разметке' : 'Annotation tips');
       expect(html).toContain(
         locale === 'ru' ? 'без разрешения на запись' : 'without requesting write access',
@@ -119,4 +120,13 @@ test('Справка объясняет режим чтения и даёт со
   } finally {
     setLanguage('ru');
   }
+});
+
+test('Ссылка на GitHub открывается в новой вкладке рядом с почтой', async () => {
+  const { Contact } = await import('./Help');
+  const html = renderToStaticMarkup(<Contact />);
+  expect(html).toContain('mailto:3145tttt@gmail.com');
+  expect(html).toContain(
+    '<a href="https://github.com/3145tttt/image-annot-tool/tree/main" target="_blank" rel="noopener noreferrer">GitHub проекта</a>',
+  );
 });

@@ -7,6 +7,14 @@ export function Contact() {
     <address className="contact">
       {t('По вопросам работы приложения пишите Aleksandr Oganov ·')}{' '}
       <a href={'mailto:' + email}>{email}</a>
+      {' · '}
+      <a
+        href="https://github.com/3145tttt/image-annot-tool/tree/main"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        {t('GitHub проекта')}
+      </a>
     </address>
   );
 }

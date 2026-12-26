@@ -118,6 +118,7 @@ export const english: Readonly<Record<string, string>> = {
   Применить: 'Apply',
   'Скачать ZIP': 'Download ZIP',
   'По вопросам работы приложения пишите Aleksandr Oganov ·': 'For help, contact Aleksandr Oganov ·',
+  'GitHub проекта': 'Project GitHub',
   'Навигация и просмотр': 'Navigation and view',
   'Следующий / предыдущий кадр с учётом фильтра': 'Next / previous frame within the filter',
   'Колесо мыши': 'Mouse wheel',
