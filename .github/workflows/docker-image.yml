@@ -1,0 +1,31 @@
+name: Локальный Docker-образ
+on: workflow_dispatch
+
+permissions:
+  contents: read
+
+jobs:
+  image:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: docker compose build
+      - name: Проверить раздачу приложения
+        run: |
+          docker compose up -d --no-build --pull never
+          url=http://127.0.0.1:8080
+          curl -fsS --retry 8 --retry-connrefused "$url/" -o /tmp/editor.html
+          grep -q 'id="root"' /tmp/editor.html
+          for file in sw.js opencv.js segmentation-worker.js app.webmanifest; do
+            curl -fsS "$url/$file" -o /dev/null
+          done
+          test "$(curl -s -o /dev/null -w '%{http_code}' -X POST "$url/index.html")" = 403
+          test "$(curl -s -o /dev/null -w '%{http_code}' "$url/package.json")" = 404
+      - if: always()
+        run: docker compose logs && docker compose down
+      - run: docker image save -o segmentation-editor.tar segmentation-editor:local
+      - uses: actions/upload-artifact@v4
+        with:
+          name: segmentation-editor-linux-amd64
+          path: segmentation-editor.tar
+          if-no-files-found: error
